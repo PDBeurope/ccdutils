@@ -396,18 +396,18 @@ class Component:
         Returns:
             bool: True for match
         """
-        if self.inchikey is None or self.inchikey_from_rdkit == "ERROR":
+        if (
+            not self.inchikey
+            or not self.inchikey_from_rdkit
+            or self.inchikey_from_rdkit == "ERROR"
+        ):
             return False
         if connectivity_only:
             if len(self.inchikey) < 14 or len(self.inchikey_from_rdkit) < 14:
                 return False
-            if self.inchikey[:14] != self.inchikey_from_rdkit[:14]:
-                return False
+            return self.inchikey[:14] == self.inchikey_from_rdkit[:14]
 
-        if self.inchikey != self.inchikey_from_rdkit:
-            return False
-
-        return True
+        return self.inchikey == self.inchikey_from_rdkit
 
     def compute_2d(
         self, manager: DepictionManager, remove_hs: bool = True
